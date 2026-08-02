@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ESP32 RFID Smart Library</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <h1>📚 Smart Library Management System</h1>
+</header>
+
+<main>
+
+    <div class="card">
+
+        <div class="status">
+            <strong>Current Student :</strong>
+            <span id="cur">None</span>
+        </div>
+
+        <div class="buttons">
+            <button class="btn" onclick="refresh()">Refresh</button>
+
+            <button class="btn red" onclick="clearLogs()">
+                Clear Logs
+            </button>
+
+            <a class="btn" href="/log.csv" download>
+                Download CSV
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div class="card">
+
+        <h2>Students</h2>
+
+        <table id="students">
+
+            <thead>
+
+            <tr>
+
+                <th>Name</th>
+                <th>RFID Tag</th>
+                <th>Action</th>
+
+            </tr>
+
+            </thead>
+
+            <tbody></tbody>
+
+        </table>
+
+        <div class="form">
+
+            <input id="n" placeholder="Student Name">
+
+            <input id="t" placeholder="RFID UID">
+
+            <button class="btn" onclick="addStudent()">
+
+                Add Student
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <div class="card">
+
+        <h2>Books</h2>
+
+        <table id="books">
+
+            <thead>
+
+            <tr>
+
+                <th>ID</th>
+                <th>Title</th>
+                <th>RFID</th>
+                <th>QR Code</th>
+                <th>Status</th>
+                <th>Action</th>
+
+            </tr>
+
+            </thead>
+
+            <tbody></tbody>
+
+        </table>
+
+        <div class="form">
+
+            <input id="bid" placeholder="Book ID">
+
+            <input id="btitle" placeholder="Book Title">
+
+            <input id="brfid" placeholder="RFID UID">
+
+            <input id="bqr" placeholder="QR Code">
+
+            <button class="btn" onclick="addBook()">
+
+                Add Book
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <div class="card">
+
+        <h2>Transaction Log</h2>
+
+        <pre id="log"></pre>
+
+    </div>
+
+</main>
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
